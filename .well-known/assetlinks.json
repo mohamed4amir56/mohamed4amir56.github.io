@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mohamed4amir56.stormkick",
+      "sha256_cert_fingerprints": [
+        "27:BA:4D:DF:33:F4:AB:4B:24:CF:28:65:18:F2:70:16:33:57:B8:8D:DC:93:AD:E3:05:39:BE:4B:31:5B:94:0D",
+        "82:D7:CA:A3:80:3B:82:3D:AB:71:DB:D5:76:C3:9D:72:B2:49:87:9C:35:F1:5A:1D:63:E5:C8:0E:09:E9:90:12",
+        "AE:2D:47:93:9E:FB:FF:6F:ED:3F:40:50:53:91:60:10:4B:02:8F:7C:95:E7:3B:0E:4F:EC:E6:23:52:22:17:DF"
+      ]
+    }
+  }
+]

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Stormkick - دعوة للعب</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;text-align:center;background:radial-gradient(circle at 50% 20%,#a83a10 0,#3a1238 38%,#090b1e 78%)}
+main{width:100%;max-width:460px;padding:32px 22px;border:2px solid #ffb84a;border-radius:18px;background:#090d24e6}
+h1{margin:0;font-size:42px;font-style:italic;font-weight:900;letter-spacing:1px;color:#ffb52e;direction:ltr}
+#code{margin:10px 0 24px;font-size:52px;font-weight:900;letter-spacing:6px;color:#ffe08a;direction:ltr}
+p{margin:14px 0;font-size:18px;line-height:1.6;color:#c9d2ee}small{display:block;direction:ltr;color:#8f9bc4;margin-top:4px}
+a,button{display:block;width:100%;margin:12px 0;padding:16px;border:0;border-radius:12px;font:inherit;font-size:21px;font-weight:800;text-decoration:none;cursor:pointer;color:#fff;background:linear-gradient(90deg,#f04a1a,#ff9f24)}button{background:#2450d8}
+[hidden]{display:none}
+</style></head><body><main>
+<h1>STORMKICK</h1>
+<p>صديقك يدعوك إلى مباراة<small>A friend invites you to a match</small></p>
+<div id="code">--- ---</div>
+<a id="open" hidden>افتح اللعبة · OPEN THE GAME</a>
+<button id="copy">انسخ الكود · COPY THE CODE</button>
+<p>إن لم تفتح اللعبة: افتحها بنفسك، ثم «العب مع صديق»، ثم «عندي كود».<small>If the game did not open: open it, PLAY WITH A FRIEND, I HAVE A CODE.</small></p>
+</main><script>
+(function(){
+  var code=(new URLSearchParams(location.search).get("code")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6), ok=code.length===6;
+  if(ok)document.getElementById("code").textContent=code.slice(0,3)+" "+code.slice(3);
+  document.getElementById("copy").onclick=function(){var b=this;if(!ok||!navigator.clipboard)return;navigator.clipboard.writeText(code).then(function(){b.textContent="تم النسخ · COPIED"})};
+  if(ok&&/android/i.test(navigator.userAgent)){var to="intent://join?code="+code+"#Intent;scheme=stormkick;package=com.mohamed4amir56.stormkick;end",a=document.getElementById("open");a.href=to;a.hidden=false;location.href=to}
+})();
+</script></body></html>
